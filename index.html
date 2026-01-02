@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tony Kurian | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-snap-type: y mandatory;
+    }
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #38bdf8, #a855f7);
+      border-radius: 6px; 
+      border: 3px solid #020617;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #0ea5e9, #9333ea);
+    }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      color: #e5e7eb;
+      background: #020617;
+      line-height: 1.6;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: -6;
+    }
+    .bg-animation {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.55), transparent 55%),
+        radial-gradient(circle at 88% 22%, rgba(168, 85, 247, 0.55), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.45), transparent 60%),
+        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.35), transparent 60%),
+        linear-gradient(270deg, #020617, #030712);
+      background-size: 800% 800%;
+      animation: auroraMove 32s ease-in-out infinite;
+      z-index: -5;
+    }
+    @keyframes auroraMove {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    .tech-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .tech-icon {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      opacity: 0.6;
+      animation: floatRotate linear infinite;
+    }
+    .react {
+      filter: drop-shadow(0 0 18px #61DAFB);
+    }
+    .django {
+      filter: drop-shadow(0 0 16px #0FA958);
+    }
+    .js {
+      filter: drop-shadow(0 0 18px #F7DF1E);
+    }
+    .sql {
+      filter: drop-shadow(0 0 16px #336791);
+    }
+    .html {
+      filter: drop-shadow(0 0 18px #E34F26);
+    }
+    .css {
+      filter: drop-shadow(0 0 18px #1572B6);
+    }
+    .react {
+      left: 8%;
+      top: 20%;
+      animation-duration: 28s;
+    }
+    .django {
+      left: 78%;
+      top: 25%;
+      animation-duration: 32s;
+    }
+    .js {
+      left: 55%;
+      top: 75%;
+      animation-duration: 24s;
+    }
+    .sql {
+      left: 22%;
+      top: 65%;
+      animation-duration: 30s;
+    }
+    .html {
+      left: 85%;
+      top: 70%;
+      animation-duration: 34s;
+    }
+    .css {
+      left: 40%;
+      top: 40%;
+      animation-duration: 26s;
+    }
+    @keyframes floatRotate {
+      from {
+        transform: translateY(120px) rotate(0deg);
+      }
+      to {
+        transform: translateY(-180px) rotate(180deg);
+      }
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(2, 6, 23, 0.35),
+          rgba(2, 6, 23, 0.6));
+      z-index: -2;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .nav-brand {
+      display: none;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links a {
+      color: #93c5fd;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .menu-btn {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 201;
+    }
+    .menu-btn .bar {
+      width: 28px;
+      height: 3px;
+      background: #38bdf8;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .menu-btn.active .bar:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    .menu-btn.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn.active .bar:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(2, 6, 23, 0.98);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      z-index: 200;
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.active {
+      transform: translateY(0);
+    }
+    .mobile-link {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .mobile-link:hover {
+      color: #38bdf8;
+    }
+    .hidden-el {
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up {
+      transform: translateY(40px);
+    }
+    .slide-left {
+      transform: translateX(-60px);
+    }
+    .slide-right {
+      transform: translateX(60px);
+    }
+    .zoom-in {
+      transform: scale(0.85);
+    }
+    .show-el {
+      opacity: 1;
+      transform: translate(0) scale(1);
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 24px;
+    }
+    .hero {
+      text-align: center;
+      padding: 140px 20px 120px;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 3.6rem);
+      font-weight: 700;
+    }
+    .hero h2 {
+      margin-top: 14px;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #93c5fd;
+    }
+    .hero p {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      color: #cbd5f5;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 32px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #020617;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+    }
+    .content-section {
+      padding: 80px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 50px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      max-width: 900px;
+      margin: auto;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .skill-card {
+      padding: 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .skill-card h3 {
+      font-size: 1.25rem;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .skill-card p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .timeline-item {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .timeline-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .timeline-role {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .timeline-date {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .timeline-company {
+      font-size: 1rem;
+      color: #a855f7;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .timeline-desc {
+      list-style-type: none;
+    }
+    .timeline-desc li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+    .timeline-desc li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #38bdf8;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .project-card {
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .contact-box {
+      padding: 20px 15px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-box .btn {
+      margin-top: 15px !important;
+      font-size: 0.9rem;
+      padding: 8px 20px;
+    }
+    .contact-box:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-btn {
+        display: flex;
+      }
+      .nav-brand {
+        display: none;
+      }
+      nav {
+        padding: 20px;
+        justify-content: flex-end;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .glass-card {
+        padding: 24px;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      color: #93c5fd;
+    }
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .copy-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+    .contact-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .contact-val {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #fff;
+    }
+    .contact-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 28px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #020617;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 80%;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="bg-animation"></div>
+  <div class="bg-overlay"></div>
+  <div class="tech-bg">
+    <img src="icons/react.svg" class="tech-icon react" alt="React">
+    <img src="icons/django.svg" class="tech-icon django" alt="Django">
+    <img src="icons/javascript.svg" class="tech-icon js" alt="JavaScript">
+    <img src="icons/postgresql.svg" class="tech-icon sql" alt="PostgreSQL">
+    <img src="icons/html5.svg" class="tech-icon html" alt="HTML">
+    <img src="icons/css.svg" class="tech-icon css" alt="CSS">
+  </div>
+  <nav>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="menu-btn" id="menu-btn">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#experience" class="mobile-link">Experience</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#education" class="mobile-link">Education</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+  <main>
+    <section id="home" class="hero">
+      <h1 class="hidden-el fade-up">Tony Kurian</h1>
+      <h2 class="hidden-el fade-up">Full-Stack Developer (Django · React)</h2>
+      <p class="hidden-el fade-up">Building secure, scalable, and high-performance web applications</p>
+      <a href="files/TONYKURIAN_FULL_STACK _DEVELOPER_RESUME.docx" class="btn hidden-el fade-up" download>Download
+        Resume</a>
+    </section>
+    <section id="about" class="content-section" style="padding-top: 130px;">
+      <h2 class="section-title hidden-el fade-up">About Me</h2>
+      <div class="glass-card hidden-el zoom-in" style="text-align: center;">
+        <p>
+          I’m a passionate Full Stack Developer with hands-on experience in Python, Django,
+          Django REST Framework, React, and JavaScript, focused on building clean, scalable,
+          and user-friendly web applications. I enjoy working across both frontend and backend,
+          integrating databases, and writing efficient code, while continuously learning new
+          technologies and contributing to impactful real-world projects.
+        </p>
+      </div>
+    </section>
+    <section id="skills" class="content-section">
+      <h2 class="section-title hidden-el fade-up">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card hidden-el fade-up">
+          <h3>Backend & Languages</h3>
+          <p>Python, Django, Django REST, Flask, RESTful APIs, JWT, API Integration</p>
+        </div>
+        <div class="skill-card hidden-el fade-up">
+          <h3>Frontend</h3>
+          <p>React.js, JavaScript (ES6+), Tailwind CSS, HTML5, Figma</p>
+        </div>
+        <div class="skill-card hidden-el fade-up">
+          <h3>Databases</h3>
+          <p>MySQL, PostgreSQL, MongoDB, SQLite</p>
+        </div>
+        <div class="skill-card hidden-el fade-up">
+          <h3>DevOps & Tools</h3>
+          <p>Docker, Nginx, Gunicorn, Git, GitHub, Postman, Linux Deployment</p>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="content-section" style="padding-top: 140px;">
+      <h2 class="section-title hidden-el fade-up">Work Experience</h2>
+      <div class="glass-card hidden-el zoom-in" style="text-align: left;">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="timeline-role">Full Stack Developer Intern</div>
+            <div class="timeline-date">6 Months</div>
+          </div>
+          <div class="timeline-company">Internship Program</div>
+          <ul class="timeline-desc">
+            <li>Developed full-stack applications using Python, Django, and Flask with clean backend architecture.
+            </li>
+            <li>Designed RESTful APIs for React.js frontends and built responsive UIs with Tailwind CSS.</li>
+            <li>Implemented secure JWT authentication, RBAC, and optimized MySQL/MongoDB database queries.</li>
+            <li>Integrated payment gateways (Razorpay) and external APIs to support core features.</li>
+            <li>Containerized apps using Docker and deployed production systems with Nginx and Gunicorn.</li>
+            <li>Converted Figma designs to functional code, ensuring testing and performance optimization.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="content-section">
+      <h2 class="section-title hidden-el fade-up">Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card hidden-el slide-left">
+          <h3>Stock Helper</h3>
+          <p>Real-time stock analysis, alerts, indicators, and NIFTY 50 data.</p>
+        </div>
+        <div class="project-card hidden-el slide-right">
+          <h3>Men’s Store</h3>
+          <p>E-commerce platform with authentication, cart, and order tracking.</p>
+        </div>
+      </div>
+    </section>
+    <section id="education" class="content-section">
+      <h2 class="section-title hidden-el fade-up">Education</h2>
+      <div class="glass-card hidden-el zoom-in" style="text-align: left;">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="timeline-role">BCA (Information Technology)</div>
+            <div class="timeline-date">Completed Jun 2025</div>
+          </div>
+          <div class="timeline-company">STAS Pullarikunnu (Affiliated to Mahatma Gandhi University)</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="timeline-role">Higher Secondary (Computer Science)</div>
+            <div class="timeline-date">Completed Jun 2022</div>
+          </div>
+          <div class="timeline-company">Govt HSS Kudamaloor</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="timeline-role">Python Programming Internship (6th Semester)</div>
+          </div>
+          <div class="timeline-company">LCC Computer Education</div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="content-section">
+      <h2 class="section-title hidden-el fade-up">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-box hidden-el zoom-in">
+          <div class="contact-label">Email</div>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#38bdf8"
+            width="30" height="30">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <div class="contact-row">
+            <div class="contact-val" id="email-val">tonykurian96@gmail.com</div>
+            <button class="copy-btn" onclick="copyToClipboard('tonykurian96@gmail.com', this)" aria-label="Copy Email">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5" />
+              </svg>
+            </button>
+          </div>
+          <a href="mailto:tonykurian96@gmail.com" class="btn">Send Mail</a>
+        </div>
+        <div class="contact-box hidden-el zoom-in">
+          <div class="contact-label">Phone</div>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#a855f7"
+            width="30" height="30">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+          </svg>
+          <div class="contact-row">
+            <div class="contact-val" id="phone-val">+91 97468 26062</div>
+            <button class="copy-btn" onclick="copyToClipboard('+919746826062', this)" aria-label="Copy Phone">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5" />
+              </svg>
+            </button>
+          </div>
+          <a href="tel:+919746826062" class="btn">Call Now</a>
+        </div>
+
+        <div class="contact-box hidden-el zoom-in">
+          <div class="contact-label">LinkedIn</div>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#0077b5" viewBox="0 0 24 24" width="30" height="30">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+          <div class="contact-val" style="margin-top: 5px;">Tony Kurian</div>
+          <a href="https://www.linkedin.com/in/tony-kurian-945795384" target="_blank" class="btn">Connect</a>
+        </div>
+        <div class="contact-box hidden-el zoom-in">
+          <div class="contact-label">GitHub</div>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" viewBox="0 0 24 24" width="30" height="30">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+          <div class="contact-val" style="margin-top: 5px;">tonykurian96-source</div>
+          <a href="https://github.com/tonykurian96-source" target="_blank" class="btn">Follow</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  </main>
+  <script>
+    function copyToClipboard(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#4ade80">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        `;
+        setTimeout(() => {
+          btn.innerHTML = originalContent;
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const observerOptions = {
+        threshold: 0.3
+      };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            if (id) {
+              document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + id) {
+                  link.classList.add('active');
+                }
+              });
+            }
+            const hiddenElements = entry.target.querySelectorAll('.hidden-el');
+            hiddenElements.forEach((el, index) => {
+              setTimeout(() => {
+                el.classList.add('show-el');
+              }, index * 150);
+            });
+          }
+        });
+      }, observerOptions);
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 70 },
+        color: { value: "#38bdf8" },
+        opacity: { value: 0.3 },
+        size: { value: 3 },
+        move: { enable: true, speed: 1 }
+      }
+    });
+  </script>
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuBtn.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
